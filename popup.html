@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ad Cleaner Lite</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f4f1ea;
+        --panel: #fffdfa;
+        --text: #1b1a17;
+        --muted: #6a655b;
+        --line: #d9cfbf;
+        --accent: #0d6b57;
+        --accent-soft: #dff1ea;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        width: 320px;
+        margin: 0;
+        padding: 16px;
+        font: 14px/1.5 "Segoe UI", "PingFang SC", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top right, rgba(13, 107, 87, 0.1), transparent 38%),
+          linear-gradient(180deg, #fbf8f2 0%, var(--bg) 100%);
+      }
+
+      .card {
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--panel);
+        box-shadow: 0 10px 30px rgba(54, 41, 17, 0.08);
+      }
+
+      h1 {
+        margin: 0 0 4px;
+        font-size: 18px;
+      }
+
+      p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .status {
+        margin: 14px 0;
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 13px;
+      }
+
+      .setting {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 12px 0;
+      }
+
+      .setting span {
+        display: block;
+      }
+
+      .setting small {
+        display: block;
+        color: var(--muted);
+      }
+
+      button {
+        width: 100%;
+        margin-top: 12px;
+        padding: 10px 12px;
+        border: 1px solid var(--accent);
+        border-radius: 12px;
+        color: white;
+        background: var(--accent);
+        cursor: pointer;
+      }
+
+      input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Ad Cleaner Lite</h1>
+      <p>通用请求拦截 + 页面广告元素隐藏</p>
+      <div id="status" class="status">正在读取当前页面信息...</div>
+
+      <label class="setting">
+        <span>
+          全局启用
+          <small>关闭后会停用网络规则与页面隐藏</small>
+        </span>
+        <input id="enabled" type="checkbox">
+      </label>
+
+      <label class="setting">
+        <span>
+          页面元素隐藏
+          <small>隐藏已加载或动态插入的广告区域</small>
+        </span>
+        <input id="cosmeticFiltering" type="checkbox">
+      </label>
+
+      <label class="setting">
+        <span>
+          站点增强
+          <small>启用内置站点规则与自定义站点选择器</small>
+        </span>
+        <input id="siteEnhancements" type="checkbox">
+      </label>
+
+      <label class="setting">
+        <span>
+          激进模式
+          <small>启用模糊匹配与多信号判断，拦截更多但误判风险更高</small>
+        </span>
+        <input id="aggressiveMode" type="checkbox">
+      </label>
+
+      <button id="toggleAllowlist" type="button">将当前站点加入页面白名单</button>
+      <button id="openOptions" type="button">打开高级配置</button>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "chrome-ad-cleaner-extension",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chrome Manifest V3 ad blocker prototype with generic and site-specific rules.",
+  "type": "commonjs",
+  "scripts": {
+    "check": "node --check background.js && node --check content.js && node --check popup.js && node --check options.js"
+  }
+}
